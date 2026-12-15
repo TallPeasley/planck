@@ -1,6 +1,9 @@
 {
   "hosting": {
-    "site": "aero-daybook",
+    "site": "daybook-demo-not-for-firebase",
+    "predeploy": [
+      "node -e \"console.error('BLOCKED: daybook-app is the PUBLIC DEMO. It is published only by GitHub Pages (pages.yml). Never deploy it to Firebase: aero-daybook is private and boson-planck is the real Planck app.'); process.exit(1)\""
+    ],
     "public": "site",
     "cleanUrls": true,
     "trailingSlash": false,
@@ -22,7 +25,10 @@
       {
         "source": "**/*.html",
         "headers": [
-          { "key": "Cache-Control", "value": "no-cache" }
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
         ]
       }
     ]
