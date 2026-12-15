@@ -1,4 +1,5 @@
 # Publishes site/ to GitHub Pages on every push to main.
+# GitHub Pages only: this workflow must never run firebase deploy.
 name: Deploy demo to GitHub Pages
 on:
   push:
@@ -19,6 +20,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Refuse private Firebase targets
+        run: |
+          # This repo is the public demo. It must never point at a Firebase site
+          # (aero-daybook is private, boson-planck is the real Planck app).
+          if grep -nE 'aero-daybook"|boson-planck"' .firebaserc firebase.json; then
+            echo "::error::firebase config targets a private site; fix .firebaserc/firebase.json"
+            exit 1
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
